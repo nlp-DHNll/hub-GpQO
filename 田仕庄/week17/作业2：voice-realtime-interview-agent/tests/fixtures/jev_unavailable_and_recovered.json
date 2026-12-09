@@ -1,0 +1,12 @@
+{
+  "unavailable": {
+    "available": false,
+    "error": "JEV 请求失败（HTTP 503）"
+  },
+  "recovered": {
+    "available": true,
+    "scores": {
+      "job_match": { "score": 75 }
+    }
+  }
+}

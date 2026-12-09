@@ -1,0 +1,116 @@
+[
+  {
+    "id": "s001",
+    "history": [],
+    "user": "这个手机支持5G吗？",
+    "expect_is_shopping": true,
+    "expect_intent": "presale"
+  },
+  {
+    "id": "s002",
+    "history": [],
+    "user": "这款笔记本的续航大概多久？",
+    "expect_is_shopping": true,
+    "expect_intent": "presale"
+  },
+  {
+    "id": "s003",
+    "history": [],
+    "user": "黑色 M 码还有货吗？没有的话什么时候补货？",
+    "expect_is_shopping": true,
+    "expect_intent": "presale"
+  },
+  {
+    "id": "s004",
+    "history": [
+      {"role": "user", "content": "帮我看看订单 20241201001"},
+      {"role": "assistant", "content": "好的，请提供订单号后四位以便核对"}
+    ],
+    "user": "尾号 1001，现在到哪一步了？",
+    "expect_is_shopping": true,
+    "expect_intent": "logistics"
+  },
+  {
+    "id": "s005",
+    "history": [],
+    "user": "去年买的耳机还在保修期内吗？",
+    "expect_is_shopping": true,
+    "expect_intent": "aftersale"
+  },
+  {
+    "id": "s006",
+    "history": [],
+    "user": "扫地机器人一直提示尘盒异常，怎么排查？",
+    "expect_is_shopping": true,
+    "expect_intent": "aftersale"
+  },
+  {
+    "id": "s007",
+    "history": [],
+    "user": "我的快递三天没动了，帮我查下物流",
+    "expect_is_shopping": true,
+    "expect_intent": "logistics"
+  },
+  {
+    "id": "s008",
+    "history": [],
+    "user": "从北京发货到成都要几天？",
+    "expect_is_shopping": true,
+    "expect_intent": "logistics"
+  },
+  {
+    "id": "s009",
+    "history": [],
+    "user": "拆封后的护肤品还能七天无理由退货吗？",
+    "expect_is_shopping": true,
+    "expect_intent": "return"
+  },
+  {
+    "id": "s010",
+    "history": [
+      {"role": "user", "content": "我想退货"},
+      {"role": "assistant", "content": "好的，请提供订单号"}
+    ],
+    "user": "那运费谁出？",
+    "expect_is_shopping": true,
+    "expect_intent": "return"
+  },
+  {
+    "id": "s011",
+    "history": [
+      {"role": "user", "content": "尺码买大了想换一件"},
+      {"role": "assistant", "content": "可以换货，请问需要换成哪个尺码？"}
+    ],
+    "user": "换 L 码，需要补差价吗？",
+    "expect_is_shopping": true,
+    "expect_intent": "return"
+  },
+  {
+    "id": "s012",
+    "history": [],
+    "user": "帮我写一段 Python 快速排序代码",
+    "expect_is_shopping": false,
+    "expect_intent": null
+  },
+  {
+    "id": "s013",
+    "history": [],
+    "user": "明天北京天气怎么样？",
+    "expect_is_shopping": false,
+    "expect_intent": null
+  },
+  {
+    "id": "s014",
+    "history": [],
+    "user": "讲个笑话吧",
+    "expect_is_shopping": false,
+    "expect_intent": null
+  },
+  {
+    "id": "s015",
+    "history": [],
+    "user": "你觉得人工智能会取代人类吗？",
+    "expect_is_shopping": false,
+    "expect_intent": null
+  }
+]

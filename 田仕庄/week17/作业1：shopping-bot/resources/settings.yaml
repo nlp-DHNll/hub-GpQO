@@ -1,0 +1,39 @@
+# 运行时配置（随仓库提交，不含任何密钥）
+# 优先级：代码默认值 < 本文件 < .env < 系统环境变量
+# 各键均可省略取默认；键名即结构，如 context.max_turns 对应下方嵌套写法
+
+# 子 Agent 模型：openai SDK 经 DashScope 兼容端点调用，复用 DASHSCOPE_API_KEY
+# 重判模型在 resources/router_policy.yaml → rejudge.model 单独配置，与此处无关
+model: qwen-flash
+
+# 决策模型端点参数由 DASHSCOPE_WORKSPACE_ID / DASHSCOPE_REGION 提供，默认不写入本文件；
+# 如需固定可取消注释（.env / 系统环境变量仍然优先）
+# workspace_id: your_workspace_id
+# region: cn-beijing
+
+# 共享历史：轮数与字符预算取先到者，超限从最旧轮次整轮丢弃
+# Router 只看最近一段文本历史，独立于 Agent 快照预算，避免决策输入无界增长
+context:
+  max_turns: 10
+  max_chars: 24000
+  router_history_max_chars: 4000
+
+# 会话级订单白名单：订单/物流工具只允许查询这些订单，越权统一返回 order_not_found
+session:
+  order_ids:
+    - "20241201001"
+
+# 决策模型：单次超时与重试；失败按 README「决策模型调用契约」走 fallback
+decision:
+  timeout_s: 15
+  max_retries: 1
+
+# qwen-flash：单次超时；SDK 自动重试关闭，由客户端按 429/5xx/超时有界重试
+llm:
+  timeout_s: 30
+  max_retries: 1
+
+# 子 Agent 工具循环轮数与单轮端到端硬预算
+agent:
+  max_tool_rounds: 5
+  max_turn_seconds: 60
