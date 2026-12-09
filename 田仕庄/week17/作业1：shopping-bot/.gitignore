@@ -1,0 +1,24 @@
+# 密钥与环境变量
+.env
+
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 打包产物
+build/
+dist/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/

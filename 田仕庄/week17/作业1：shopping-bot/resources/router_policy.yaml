@@ -1,0 +1,41 @@
+# 路由阈值策略（随仓库提交，不含任何密钥）
+# 优先级：代码默认值 < active_preset 预设 < 顶层显式配置 < overrides.<intent> < 环境变量
+# 校验：threshold ∈ [0.0, 1.0]；fallback ∈ accept / rejudge / unknown；
+#       overrides 仅作用于 intent，键必须是四类意图之一；未知键在启动时报错
+
+presets:
+  strict:            # 误放代价高：阈值高，低置信一律重判
+    is_shopping: { threshold: 0.7, fallback: unknown }
+    intent:      { threshold: 0.9, fallback: rejudge }
+  balanced:          # 默认：准确率与覆盖率折中
+    is_shopping: { threshold: 0.5, fallback: unknown }
+    intent:      { threshold: 0.8, fallback: rejudge }
+  lenient:           # 追求覆盖率：阈值低
+    is_shopping: { threshold: 0.3, fallback: rejudge }
+    intent:      { threshold: 0.6, fallback: accept }
+
+active_preset: balanced
+
+# 显式配置层（可选，取消注释即覆盖预设全局值）：
+# is_shopping:
+#   threshold: 0.6
+#   fallback: unknown
+# intent:
+#   threshold: 0.85
+#   fallback: rejudge
+
+# 按意图覆盖（可选，仅作用于 intent；键限 presale / aftersale / logistics / return）：
+# overrides:
+#   return:
+#     threshold: 0.9
+#     fallback: rejudge
+#   presale:
+#     threshold: 0.75
+#     fallback: rejudge
+
+# 重判：走 qwen-flash（openai SDK），与 settings.yaml 的子 Agent 模型无关
+rejudge:
+  model: qwen-flash
+  max_retries: 1
+  temperature: 0
+  timeout_s: 15

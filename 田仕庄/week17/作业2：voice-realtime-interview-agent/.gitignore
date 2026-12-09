@@ -1,0 +1,10 @@
+.env
+.vscode
+.claude
+__pycache__
+.DS_Store
+data/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,9 @@
+{
+  "available": true,
+  "partial": true,
+  "error": "第二批评分失败（HTTP 503）",
+  "scores": {
+    "job_match": { "score": 80 },
+    "structure": { "score": 60 }
+  }
+}

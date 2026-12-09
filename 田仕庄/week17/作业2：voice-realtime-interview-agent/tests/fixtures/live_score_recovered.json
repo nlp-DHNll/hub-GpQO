@@ -1,0 +1,12 @@
+{
+  "ts": "2026-12-07T00:02:00Z",
+  "elapsed_seconds": 120.0,
+  "turn_count": 2,
+  "scores": {
+    "job_match": 75.0,
+    "structure": 69.0
+  },
+  "average": 72.0,
+  "overall": 75.0,
+  "error": ""
+}

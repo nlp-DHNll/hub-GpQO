@@ -1,0 +1,150 @@
+{
+  "shopping_presale": {
+    "request_id": "req-mock-presale-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.96},
+      "intent_type": {
+        "choice": "presale",
+        "confidence": 0.91,
+        "probabilities": {"presale": 0.94, "aftersale": 0.02, "logistics": 0.01, "return": 0.03}
+      }
+    },
+    "usage": {"input_tokens": 812},
+    "latency_ms": 642.5
+  },
+  "shopping_aftersale": {
+    "request_id": "req-mock-aftersale-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.93},
+      "intent_type": {
+        "choice": "aftersale",
+        "confidence": 0.88,
+        "probabilities": {"presale": 0.02, "aftersale": 0.93, "logistics": 0.03, "return": 0.02}
+      }
+    },
+    "usage": {"input_tokens": 790},
+    "latency_ms": 615.0
+  },
+  "shopping_logistics": {
+    "request_id": "req-mock-logistics-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.95},
+      "intent_type": {
+        "choice": "logistics",
+        "confidence": 0.92,
+        "probabilities": {"presale": 0.01, "aftersale": 0.03, "logistics": 0.94, "return": 0.02}
+      }
+    },
+    "usage": {"input_tokens": 805},
+    "latency_ms": 633.2
+  },
+  "shopping_return": {
+    "request_id": "req-mock-return-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.94},
+      "intent_type": {
+        "choice": "return",
+        "confidence": 0.9,
+        "probabilities": {"presale": 0.02, "aftersale": 0.03, "logistics": 0.01, "return": 0.94}
+      }
+    },
+    "usage": {"input_tokens": 798},
+    "latency_ms": 628.7
+  },
+  "not_shopping": {
+    "request_id": "req-mock-notshopping-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.03},
+      "intent_type": {
+        "choice": "aftersale",
+        "confidence": 0.35,
+        "probabilities": {"presale": 0.25, "aftersale": 0.4, "logistics": 0.2, "return": 0.15}
+      }
+    },
+    "usage": {"input_tokens": 756},
+    "latency_ms": 590.4
+  },
+  "is_shopping_low": {
+    "request_id": "req-mock-lowshopping-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.42},
+      "intent_type": {
+        "choice": "presale",
+        "confidence": 0.72,
+        "probabilities": {"presale": 0.76, "aftersale": 0.12, "logistics": 0.06, "return": 0.06}
+      }
+    },
+    "usage": {"input_tokens": 770},
+    "latency_ms": 601.9
+  },
+  "intent_low_confidence": {
+    "request_id": "req-mock-lowintent-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.88},
+      "intent_type": {
+        "choice": "return",
+        "confidence": 0.55,
+        "probabilities": {"presale": 0.08, "aftersale": 0.18, "logistics": 0.12, "return": 0.62}
+      }
+    },
+    "usage": {"input_tokens": 784},
+    "latency_ms": 610.3
+  },
+  "missing_intent": {
+    "request_id": "req-mock-missingintent-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.9}
+    },
+    "usage": {"input_tokens": 744},
+    "latency_ms": 588.1
+  },
+  "missing_is_shopping": {
+    "request_id": "req-mock-missingshopping-001",
+    "model": "decision-model",
+    "answers": {
+      "intent_type": {
+        "choice": "logistics",
+        "confidence": 0.86,
+        "probabilities": {"presale": 0.02, "aftersale": 0.04, "logistics": 0.89, "return": 0.05}
+      }
+    },
+    "usage": {"input_tokens": 738},
+    "latency_ms": 579.6
+  },
+  "noul_out_of_range": {
+    "request_id": "req-mock-range-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 1.2},
+      "intent_type": {
+        "choice": "presale",
+        "confidence": 0.8,
+        "probabilities": {"presale": 0.85, "aftersale": 0.05, "logistics": 0.05, "return": 0.05}
+      }
+    },
+    "usage": {"input_tokens": 760},
+    "latency_ms": 597.4
+  },
+  "invalid_choice": {
+    "request_id": "req-mock-invalidchoice-001",
+    "model": "decision-model",
+    "answers": {
+      "is_shopping": {"noul": 0.87},
+      "intent_type": {
+        "choice": "refund",
+        "confidence": 0.83,
+        "probabilities": {"presale": 0.05, "aftersale": 0.07, "logistics": 0.03, "refund": 0.85}
+      }
+    },
+    "usage": {"input_tokens": 752},
+    "latency_ms": 592.0
+  }
+}
