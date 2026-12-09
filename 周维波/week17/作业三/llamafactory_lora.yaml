@@ -1,0 +1,41 @@
+# 如果不想用 train_lora_qwen.py，也可以用 LLaMA-Factory 跑同一份数据
+# 用法：llamafactory-cli train llamafactory_lora.yaml
+# 注意：LLaMA-Factory 默认对全序列算 loss，拒答类短答案会被稀释，建议打开 train_on_prompt: false
+
+### model
+model_name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset_dir: data
+dataset: qwen_agent_3intent
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: output/qwen-agent-llamafactory
+logging_steps: 5
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+num_train_epochs: 8.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
