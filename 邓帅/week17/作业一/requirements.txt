@@ -1,0 +1,11 @@
+# 后端运行依赖（py312 环境均已安装；这里记录直接依赖与版本下限）
+fastapi>=0.115
+uvicorn>=0.30
+sse-starlette>=2.0
+langgraph>=1.0
+openai>=1.50
+python-dotenv>=1.0
+pydantic>=2.0
+# 开发
+pytest>=8.0
+ruff>=0.6
