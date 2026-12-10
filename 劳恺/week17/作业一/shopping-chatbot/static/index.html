@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>购物多 Agent 客服 Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#202534}
+.wrap{max-width:900px;margin:36px auto;padding:0 18px}.panel{background:white;border:1px solid #e5e8ef;border-radius:18px;overflow:hidden;box-shadow:0 10px 35px #18233a0c}
+header{padding:22px 26px;border-bottom:1px solid #edf0f4}h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#687386;font-size:13px}
+#messages{height:58vh;min-height:360px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;padding:12px 15px;border-radius:14px;white-space:pre-wrap;line-height:1.65;font-size:14px}
+.user{align-self:flex-end;background:#2463eb;color:white;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:#f0f3f8;color:#202534;border-bottom-left-radius:4px}
+.meta{font-size:11px;color:#778195;margin-top:6px}
+form{display:flex;gap:10px;padding:16px 20px;border-top:1px solid #edf0f4}
+input{flex:1;border:1px solid #dce1ea;border-radius:11px;padding:13px 14px;font-size:14px;outline:none}
+input:focus{border-color:#6389ed}button{border:0;background:#2463eb;color:white;border-radius:11px;padding:0 22px;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.hint{padding:0 20px 16px;color:#8992a2;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<header><h1>购物多 Agent 客服</h1><p>Decision Model 意图识别 · 售前 / 售后 / 物流 / 退换货</p></header>
+<div id="messages">
+<div class="msg bot">你好！我可以回答购物相关问题。你可以咨询商品、售后、物流或退换货。</div>
+</div>
+<form id="form"><input id="message" autocomplete="off" placeholder="请输入你的购物问题…" required><button id="send">发送</button></form>
+<div class="hint">Demo 暂无商品、订单和物流数据库；回答不会查询真实业务状态。</div>
+</div></div>
+<script>
+const form=document.querySelector("#form"), input=document.querySelector("#message"), send=document.querySelector("#send"), messages=document.querySelector("#messages");
+function add(text,who,meta=""){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;if(meta){const m=document.createElement("div");m.className="meta";m.textContent=meta;el.appendChild(m)}messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,"user");input.value="";send.disabled=true;send.textContent="处理中…";
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await r.json();if(!r.ok)throw new Error(data.detail||"请求失败");const names={presale:"售前 Agent",aftersales:"售后 Agent",logistics:"物流 Agent",return_refund:"退换货 Agent",none:"未调用 Agent"};add(data.reply,"bot",`分类：${data.category} · ${names[data.agent]||data.agent}`)}catch(err){add("请求失败："+err.message,"bot")}finally{send.disabled=false;send.textContent="发送";input.focus()}});
+</script>
+</body></html>
