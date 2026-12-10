@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面试报告 · 分享预览</title><link rel="stylesheet" href="print.css"></head>
+<body><main>
+<section class="share-controls"><h1>分享预览</h1>
+<p>检查并修改预览后再导出。这里生成本地副本，不上传、不修改原档案。打印时建议关闭浏览器页眉页脚，避免附带本地地址。</p>
+<div class="share-options"><label><input id="shareRedact" type="checkbox" checked>自动脱敏</label>
+<label><input id="shareResume" type="checkbox">附加简历正文</label><label><input id="shareTranscript" type="checkbox">附加完整转写</label></div>
+<button id="shareRefresh" type="button">重新生成预览（替换编辑）</button><p id="shareStatus" role="status"></p>
+<label for="shareEditor">可手动修正的分享文本</label><textarea id="shareEditor" rows="18" spellcheck="false"></textarea>
+<div class="share-options"><button id="shareMarkdown" type="button" disabled>下载 Markdown</button><button id="shareJson" type="button" disabled>下载 JSON</button><button id="sharePrint" type="button" disabled>打印 / 保存为 PDF</button></div>
+<h2>打印预览</h2></section>
+<pre id="sharePreview" class="share-preview"></pre>
+</main><script src="js/export.js"></script></body></html>
